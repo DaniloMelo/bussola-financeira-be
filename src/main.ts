@@ -46,6 +46,7 @@ async function bootstrap() {
     .addTag("user-v2")
     .addTag("admin-application-v1")
     .addTag("admin-user-v1")
+    .addTag("income-v1")
     .addTag("app")
     .addBearerAuth(
       {
