@@ -7,6 +7,15 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+enum SettingCategory {
+  APPLICATION
+}
+
+enum IncomeCategory {
+  SALARY
+  OUTHER
+}
+
 model User {
   id        String    @id @default(uuid())
   name      String    @db.VarChar(255)
@@ -18,6 +27,7 @@ model User {
 
   userCredentials UserCredentials?
   roles           Role[]
+  incomes         Income[]
 
   @@map(name: "users")
 }
@@ -50,10 +60,6 @@ model Role {
   @@map(name: "roles")
 }
 
-enum SettingCategory {
-  APPLICATION
-}
-
 model ApplicationSetting {
   id        String          @id @default(uuid())
   key       String          @unique @db.VarChar(50)
@@ -63,4 +69,18 @@ model ApplicationSetting {
   updatedAt DateTime        @updatedAt @map(name: "updated_at")
 
   @@map(name: "application-settings")
+}
+
+model Income {
+  id          String         @id @default(uuid())
+  description String
+  amount      Int
+  category    IncomeCategory
+  date        DateTime
+  current     Boolean
+
+  userId String @map(name: "user_id")
+  user   User   @relation(fields: [userId], references: [id])
+
+  @@map(name: "incomes")
 }

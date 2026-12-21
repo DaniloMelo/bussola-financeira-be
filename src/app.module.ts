@@ -7,6 +7,7 @@ import { AdminModule } from "./domain/admin/admin.module";
 import { AppController } from "./app.controller";
 import { EmailModule } from "./infra/email/email.module";
 import { QueueModule } from "./infra/queue/queue.module";
+import { IncomeModule } from "./domain/income/income.module";
 
 @Module({
   imports: [
@@ -17,6 +18,7 @@ import { QueueModule } from "./infra/queue/queue.module";
     UserModule,
     AuthModule,
     AdminModule,
+    IncomeModule,
   ],
   controllers: [AppController],
   providers: [],
