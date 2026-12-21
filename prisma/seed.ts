@@ -74,41 +74,41 @@ async function main() {
     },
   });
 
-  await prisma.expense.create({
-    data: {
-      description: "Netflix",
-      amount: 10000, // 100,00
-      category: "Bill",
-      date: "2027-01-01T10:30:00.000Z",
-      month: 1,
-      // recurring: true,
-      userId: "cd43e5f9-53d1-4f5a-b0a6-5afc6bfc1d09",
-    },
-  });
+  // await prisma.expense.create({
+  //   data: {
+  //     description: "Netflix",
+  //     amount: 10000, // 100,00
+  //     category: "Bill",
+  //     date: "2027-01-01T10:30:00.000Z",
+  //     month: 1,
+  //     // recurring: true,
+  //     userId: "cd43e5f9-53d1-4f5a-b0a6-5afc6bfc1d09",
+  //   },
+  // });
 
-  await prisma.expense.create({
-    data: {
-      description: "Conta de Luz",
-      amount: 20000, // 200,00
-      category: "Bill",
-      date: "2027-01-01T10:30:00.000Z",
-      month: 1,
-      // recurring: false,
-      userId: "cd43e5f9-53d1-4f5a-b0a6-5afc6bfc1d09",
-    },
-  });
+  // await prisma.expense.create({
+  //   data: {
+  //     description: "Conta de Luz",
+  //     amount: 20000, // 200,00
+  //     category: "Bill",
+  //     date: "2027-01-01T10:30:00.000Z",
+  //     month: 1,
+  //     // recurring: false,
+  //     userId: "cd43e5f9-53d1-4f5a-b0a6-5afc6bfc1d09",
+  //   },
+  // });
 
-  await prisma.expense.create({
-    data: {
-      description: "Conta de Luz",
-      amount: 15000, // 150,00
-      category: "Bill",
-      date: "2027-02-01T10:30:00.000Z",
-      month: 2,
-      // recurring: false,
-      userId: "cd43e5f9-53d1-4f5a-b0a6-5afc6bfc1d09",
-    },
-  });
+  // await prisma.expense.create({
+  //   data: {
+  //     description: "Conta de Luz",
+  //     amount: 15000, // 150,00
+  //     category: "Bill",
+  //     date: "2027-02-01T10:30:00.000Z",
+  //     month: 2,
+  //     // recurring: false,
+  //     userId: "cd43e5f9-53d1-4f5a-b0a6-5afc6bfc1d09",
+  //   },
+  // });
 
   await prisma.applicationSetting.create({
     data: {

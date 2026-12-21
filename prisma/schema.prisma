@@ -16,12 +16,6 @@ enum IncomeCategory {
   OUTHER
 }
 
-enum ExpenseCategory {
-  Bill
-  FOOD
-  OUTHER
-}
-
 model User {
   id        String    @id @default(uuid())
   name      String    @db.VarChar(255)
@@ -34,7 +28,6 @@ model User {
   userCredentials UserCredentials?
   roles           Role[]
   incomes         Income[]
-  expenses        Expense[]
 
   @@map(name: "users")
 }
@@ -85,29 +78,9 @@ model Income {
   category    IncomeCategory
   date        DateTime
   current     Boolean
-  // recurring   Boolean
-  // createdAt   DateTime       @default(now()) @map(name: "created_at")
-  // updatedAt   DateTime       @updatedAt @map(name: "updated_at")
 
   userId String @map(name: "user_id")
   user   User   @relation(fields: [userId], references: [id])
 
   @@map(name: "incomes")
-}
-
-model Expense {
-  id          String          @id @default(uuid())
-  description String
-  amount      Int
-  category    ExpenseCategory
-  date        DateTime
-  month       Int
-  // recurring   Boolean
-  // createdAt   DateTime        @default(now()) @map(name: "created_at")
-  // updatedAt   DateTime        @updatedAt @map(name: "updated_at")
-
-  userId String @map(name: "user_id")
-  user   User   @relation(fields: [userId], references: [id])
-
-  @@map(name: "expenses")
 }
