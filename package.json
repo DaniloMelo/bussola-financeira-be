@@ -20,6 +20,7 @@
     "db:sync": "npx prisma db push && npx prisma generate",
     "db:seed": "npx prisma db seed",
     "db:generate": "docker exec -it bussola-financeira npx prisma generate",
+    "db:sync:docker": "docker exec -it bussola-financeira npx prisma db push && npx prisma generate",
     "prisma:migrate": "docker exec -it bussola-financeira npx prisma migrate dev",
     "prisma:reset": "docker exec -it bussola-financeira npx prisma migrate reset",
     "prisma:generate:local": "npx prisma generate",
